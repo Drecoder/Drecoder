@@ -21,6 +21,8 @@ The factory separates the ability to reason about, propose, and build a change f
 - **GitHub is the seam.** Agents hold no identity in the execution plane; they reach it only by opening a pull request. Required checks, CODEOWNERS, and protected branches decide what gets through, and I approve every merge.
 - **Agents produce claims, never evidence.** Only results signed by CI's identity count as evidence. Anything an agent reports about its own work stays a claim.
 
+**Proposed Genesis integration.** Genesis would correlate signals and coordinate responses in one governed operation. Telemetry, CI/CD, Jira, and agents are potential authorized inputs. The Engineering Excellence Playbook defines the rules, Jira and CAPA retain accountability, and independent verification establishes what happened in the target environment.
+
 ## 🧪 A Software Factory That Operates as an AI Lab
 
 At a glance it is a software factory. Underneath, every loop produces measured evidence (CAPA records, mutation scores, autonomy events, cost per ticket), and the system changes how it behaves only on that evidence. That is what makes it a lab. It becomes one loop at a time, and a loop counts only once it is closed and running:
@@ -101,9 +103,13 @@ Progress is scored from evidence against the playbook. Baseline 61 (Oct 28); the
 
 ## 🗺️ Roadmap
 
-🧭 **[Features Map](https://claude.ai/artifact/NpwCvBoUaFQ6KPqoUaPZr5)** (private to me): my to-do list, the MVP phases, the roadmap, every open item across the factory's repositories, and the board, synced daily. Development work and CAPA findings move through one board workflow, and the map mirrors it:
+🧭 **[Features Map](https://claude.ai/artifact/NpwCvBoUaFQ6KPqoUaPZr5)** (private to me): a reference for the MVP phases, roadmap, and board, refreshed on demand. Development work and CAPA findings move through one board workflow:
 
 ![One board workflow for all work, mirrored by the Features Map](images/board-workflow.svg)
+
+G1 establishes baseline execution evidence. The proposed Genesis telemetry path builds on it in PI-1 with event provenance and traceability, in PI-2 with the first independently verified QA slice, in PI-3 with verification of a real production event from source to outcome, and in PI-4 with sustained verification and regression detection. Runs 0–4 keep their current sequence and dependencies. Later DataOps, FinOps, MLOps, and SecOps patterns reuse the same governed Genesis operation.
+
+The evidence determines how far a capability has progressed. An approved specification, implementation, integration, independent verification, and deployment establish distinct facts. Operational status requires independently observed behavior in the intended environment, and sustained status requires repeated evidence.
 
 Where the MVP stands (last re-scored Nov 17; no re-grade since), from what is merged and running. Every bar is on the same 0–100 scale; each phase shows the share of its own points:
 
@@ -149,7 +155,7 @@ After the MVP come the factory runs in order (FinOps, MLOps, Agentic SecOps, the
 
 Since Nov 11: rulesets protect eight of the factory's repositories, two repositories require only the Gates verdict, Dependabot auto-merge is on, and the orchestrator's two fault-injection defects are fixed and merged. The CRAP gate also blocked a real regression in an agent-written fix before merge, the first time it caught one outside a test fixture.
 
-Since then, the critical finding from that week is fixed: both affected repositories repinned to the guardrail, so auto-merge refuses a dependency manifest that arrives without its lockfile. The CI runners now boot from a baked image and scale from zero on their own, sized from the job queue, with an alert when a job waits too long or the scaler goes quiet. On Nov 17 the pool emptied itself and came back when work arrived, with no one resizing it. One board workflow for all work, development and CAPA alike, and the CAPA projector are merged. The gate for a Features Map per repository, generated from its code, its gates and its findings and failing when the map no longer matches the code, is merged, and the per-repository maps come next; one Features Map sheet carries every repository's features, the board, the MVP phases and the roadmap above, synced daily.
+Since then, the critical finding from that week is fixed: both affected repositories repinned to the guardrail, so auto-merge refuses a dependency manifest that arrives without its lockfile. The CI runners now boot from a baked image and scale from zero on their own, sized from the job queue, with an alert when a job waits too long or the scaler goes quiet. On Nov 17 the pool emptied itself and came back when work arrived, with no one resizing it. One board workflow for all work, development and CAPA alike, and the CAPA projector are merged. The gate for a Features Map per repository, generated from its code, its gates and its findings and failing when the map no longer matches the code, is merged, and the per-repository maps come next; one Features Map sheet carries every repository's features, the board, the MVP phases and the roadmap above as an on-demand reference.
 
 One thing went the other way, and it was caught within the hour. The change that brought the scaler also rewrote a cloud trust condition, and an operator-precedence slip left the owner and repository pins on only one of its three CI identities; the two it left unpinned included the one that applies infrastructure. It was live for about 51 minutes before the agent read it in my apply output. The fix, a check I now run on every identity plan before applying it, and the journal entry (critical, fixed, with what is still unproven stated) all landed the same day.
 
