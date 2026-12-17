@@ -98,7 +98,7 @@ I track corrective and preventive actions (CAPA) as issues. They feed the append
 
 **One real ticket. A $2.00 budget. A human-approved merge.** That's G1, the first end-to-end factory dry run. A Builder will start from a failing acceptance test and submit a change. Central CI must pass the acceptance tests and the Policy Engine on that revision before I approve the merge. G1 follows a 13-step definition of done.
 
-During the December 21–23 deployment window, I plan to approve each infrastructure apply and exercise competing sessions, lease expiry, early revocation, reassignment, and stale-writer denial. G1 follows once the live path is ready.
+**Deployment target: January 4–6, 2027.** December is plan-only. I plan to approve each infrastructure apply and exercise competing sessions, lease expiry, early revocation, reassignment, and stale-writer denial. G1 follows once the live path is ready.
 
 <details>
 <summary>Orchestration, components, and workflow diagrams</summary>
@@ -125,7 +125,7 @@ Acceptance tests are written before the build and shown to fail first. The model
 
 Rubik organizes retrieval around four graphs covering time and handoffs, repositories and revisions, corrective findings, and playbook rules. Direct retrieval has been exercised with selected sources and provenance. Automatic retrieval in the private harness before model invocation still needs independent verification.
 
-Genesis would correlate authorized signals from telemetry, CI/CD, Jira, and agents. The playbook would define the rules, Jira and CAPA would retain accountability, and independent verification would establish the outcome.
+The proposed Genesis integration would connect telemetry, CI/CD, Jira, and agent activity so a response can be traced to its source, approval, and independently verified outcome.
 
 ```mermaid
 flowchart LR
@@ -224,7 +224,7 @@ I'll track submissions, acceptances, review latency, and inbound requests per pr
 
 - Rulesets and required checks on every factory repository, with no bypass. A refused direct push is still to be shown, and required approving reviews still need to be confirmed repository by repository.
 - Agents hold no execution-plane identity and cannot change the checks that evaluate them.
-- Every agent action attributable to a registered agent identity, and pushes fenced per lease: a competing session excluded, an expired or revoked lease refused, a stale writer denied. Implemented and verified in CI; the live scenarios are the Dec 21–23 window's job.
+- Attribute every agent action to a registered identity. Reject pushes from competing sessions and writers with expired, revoked, or stale leases. CI has verified these controls, and live validation is scheduled for the target deployment window.
 - Compliance decisions bound to the exact commit, CI run, image digest, and policy version.
 - Tampered, expired, mis-scoped, and replayed release tokens rejected; a token consumed exactly once, even under concurrent requests; deploys fail closed when the verifier is down.
 - Deploys refused for any image without trusted attestations.
@@ -257,15 +257,13 @@ Progress is graded against the playbook using evidence from controls enforced an
 | Stage | What it must show |
 | --- | --- |
 | G1 / MVP | One ticket end to end, gated, approved, merged, within budget |
-| PI-1 PoC | Notepad, event handoff, consumers repinned, golden tasks, SLOs |
-| PI-2 Pilot | Branch protection, signed releases, bootstrap apply, live telemetry |
-| PI-3 Production | Genesis green, verified deploys, governance closed |
-| PI-4 Scale | Autonomy promoted per class on evidence |
+| PI-1 PoC | Notepad, event handoff and provenance, repinned consumers, golden tasks, SLOs |
+| PI-2 Pilot | Branch protection, signed releases, bootstrap apply, independently verified QA telemetry |
+| PI-3 Production | Verified deploys, governance controls in place, and one real production event traced to its verified outcome |
+| PI-4 Scale | Sustained verification, regression detection, and evidence to expand autonomy by work class |
 | Runs 1–4 | FinOps, MLOps, Agentic SecOps, the pentest platform, each after the run before it reaches its MVP |
 
-The proposed Genesis telemetry path adds event provenance and traceability in PI-1, an independently verified QA slice in PI-2, a production event verified from source to outcome in PI-3, and sustained verification and regression detection in PI-4.
-
-Continuous delivery plans call for publishing images by digest with an SBOM, a keyless signature, and SLSA provenance. Promotion requires human-approved merges. Deployment admission would use a guard and Binary Authorization. Genesis plans to reuse the central CI logic for both clouds by injecting the runner and identity, using GCP Workload Identity Federation and AWS OIDC roles.
+The delivery plan uses one central CI workflow for both clouds, with GCP Workload Identity Federation or AWS OIDC roles. It publishes images by digest with an SBOM, keyless signature, and SLSA provenance. Humans approve promotion, and Binary Authorization and a deployment guard control admission.
 
 FinOps, MLOps and SecOps are written once and attached to any platform the factory produces, the factory itself first, through one versioned contract each. **DataOps** is the shared pipe beneath them: ingest, validate against versioned contracts (rejected, never repaired), normalize, resolve IDs, and land in Bronze, Silver and Gold. The patterns read Gold only. ([Platform patterns in the playbook](https://github.com/Drecoder/Engineering_Excellence_Playbook/blob/main/07_SoftwareFactory/02_Platform_Patterns.md), proposed.)
 
