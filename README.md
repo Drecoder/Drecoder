@@ -8,6 +8,8 @@ I'm building a software factory that takes approved tickets through automated en
 
 **Independent CI is already running.** Participating Python, TypeScript, Go, and Terraform repositories use a shared gate. It has quarantined agent-written changes and independently verified the controls that limit who can push for a ticket.
 
+[See the six upstream submissions and the work in preparation](#open-source-contribution-pipeline).
+
 ## Three loops
 
 | Loop | Question it answers | What to look for |
@@ -37,7 +39,20 @@ On December 15, I offered to fix an Airflow issue. A maintainer told me the fix 
 
 The Stakeholder Relay scans 55 projects daily in read-only mode. I confirm the project's AI policy, assignment rules, and any required maintainer agreement before a candidate is built. I handle outreach and submit contributions with the project's required disclosure. Projects that prohibit AI-assisted contributions leave the discovery portfolio.
 
-From December 14–16, I submitted **five contributions to five organizations**, including one prompted by the Airflow invitation. That covers five of 55 projects (9%). Estimating an acceptance rate takes a longer observation window.
+### Open-source contribution pipeline
+
+**Six submissions across six projects, with two approving reviews on the Airflow fix.** The work spans data pipelines, identity, software supply chains, infrastructure, distributed task queues, and AI tooling. Five projects received submissions in the first three days, December 14–16 (US Central). GUAC followed on December 17.
+
+| Project | Contribution | Upstream status |
+| --- | --- | --- |
+| **Apache Airflow** | Prevent SQS sensors and triggers from deleting messages before all batches are received and filtered. | **Two approvals, PR open.** [#79222](https://github.com/apache/airflow/pull/79222) |
+| **GUAC** | Preserve nested CycloneDX components and their dependency relationships during SBOM ingestion. | **Submitted.** [#3387](https://github.com/guacsec/guac/pull/3387) |
+| **Keycloak** | Preserve protocol mappers for granted parameterized scopes during token downscoping. | **Submitted.** [#56351](https://github.com/keycloak/keycloak/pull/56351) |
+| **HashiCorp Terraform** | Clarify how to validate a reusable module from its calling root module. | **Submitted.** [#4138](https://github.com/hashicorp/web-unified-docs/pull/4138) |
+| **Celery** | Clarify how a worker's prefetch limit relates to the AMQP prefetch count. | **Submitted.** [#11258](https://github.com/celery/celery/pull/11258) |
+| **LangChain** | Adjust MCP import tests for unsupported Pydantic versions. | **Closed with maintainer feedback.** [#42503](https://github.com/langchain-ai/langchain/pull/42503) |
+
+**In preparation.** The lab has internal candidates for [Kubernetes controller flag validation](https://github.com/kubernetes/kubernetes/issues/144807) and [Prometheus time-series recovery after restart](https://github.com/prometheus/prometheus/issues/20776), plus a regression test design for [Dapr output-binding trace context](https://github.com/dapr/dapr/issues/11320). Any upstream submission depends on project policy, issue ownership, and maintainer guidance.
 
 ### 3. Feedback · Put the lesson in the next ticket
 
