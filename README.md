@@ -4,16 +4,16 @@
 
 I'm building a software factory that takes approved tickets through automated engineering checks to human-approved releases. The trust model fits in three sentences. **Agents propose. CI verifies. I approve the merge.** The public [Engineering Excellence Playbook](https://github.com/Drecoder/Engineering_Excellence_Playbook) defines the checks every change must pass.
 
-**One real ticket. A $2.00 budget. A human-approved merge.** That's G1, the first end-to-end dry run. A Builder will pick up an approved ticket, start from a failing acceptance test, and submit a change. Central CI must pass the acceptance tests and the Policy Engine on that revision before I approve the merge. G1 follows a 13-step definition of done and is still pending.
+**Two approvals from Apache Airflow.** My fix prevents SQS sensors and triggers from deleting messages before all batches are received and filtered. Two upstream reviewers approved it on December 17. The PR is open and awaiting merge. [Airflow PR #79222](https://github.com/apache/airflow/pull/79222)
 
-**Status as of December 16, 2026.** Central CI runs for participating repositories. It has independently verified the push controls. The orchestrator has yet to run in its intended environment. The December 21–23 deployment window is scheduled to exercise those controls live before G1.
+**Independent CI is already running.** Participating Python, TypeScript, Go, and Terraform repositories use a shared gate. It has quarantined agent-written changes and independently verified the controls that limit who can push for a ticket.
 
 ## Three loops
 
 | Loop | Question it answers | What to look for |
 | --- | --- | --- |
 | Engineering | Did the change meet the standard? | A signed CI result bound to the commit |
-| Open source | Did a maintainer accept the contribution? | An upstream maintainer's acceptance |
+| Open source | How did upstream reviewers respond? | An approving review, followed by a merge if accepted upstream |
 | Feedback | What should the next agent do differently? | A corrective finding that reaches the next ticket |
 
 ### 1. Engineering · Prove the change
@@ -33,7 +33,7 @@ Central CI checks complexity and coverage, then uses mutation testing to see whe
 
 ### 2. Open source · Let the maintainer decide
 
-On December 15, I offered to fix an Airflow issue. A maintainer told me the fix was already on `main`, pointed me to an unclaimed item, and offered to review it if I picked it up. That conversation changed what I worked on. [Original Airflow issue](https://github.com/apache/airflow/issues/79005) · [Tracking issue](https://github.com/apache/airflow/issues/78935)
+On December 15, I offered to fix an Airflow issue. A maintainer told me the fix was already on `main`, pointed me to an unclaimed SQS item, and offered to review it. I took on that item, added regression tests for receive failures, redelivery, and deletion order, and submitted the patch that earned two approving reviews. [Original Airflow issue](https://github.com/apache/airflow/issues/79005) · [Tracking issue](https://github.com/apache/airflow/issues/78935) · [Reviewed pull request](https://github.com/apache/airflow/pull/79222)
 
 The Stakeholder Relay scans 55 projects daily in read-only mode. I confirm the project's AI policy, assignment rules, and any required maintainer agreement before a candidate is built. I handle outreach and submit contributions with the project's required disclosure. Projects that prohibit AI-assisted contributions leave the discovery portfolio.
 
@@ -79,7 +79,11 @@ I track corrective and preventive actions (CAPA) as issues. They feed the append
 | Genesis lease table, KMS signer, and workload identity modules | Implemented, plan-only. The infrastructure has yet to be applied. |
 | Deployed orchestrator | Operational verification pending. The packaged Lambda lacks a bootstrap and fails closed. |
 
-During the December 21–23 window, I plan to approve each infrastructure apply and exercise competing sessions, lease expiry, early revocation, reassignment, and stale-writer denial. G1 follows once the live path is ready. The immediate priority is to finish and verify that path before expanding scope.
+### Next milestone
+
+**One real ticket. A $2.00 budget. A human-approved merge.** That's G1, the first end-to-end factory dry run. A Builder will start from a failing acceptance test and submit a change. Central CI must pass the acceptance tests and the Policy Engine on that revision before I approve the merge. G1 follows a 13-step definition of done.
+
+During the December 21–23 deployment window, I plan to approve each infrastructure apply and exercise competing sessions, lease expiry, early revocation, reassignment, and stale-writer denial. G1 follows once the live path is ready.
 
 <details>
 <summary>Orchestration, components, and workflow diagrams</summary>
