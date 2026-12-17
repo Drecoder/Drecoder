@@ -116,7 +116,9 @@ stateDiagram-v2
 | Fenced lease (DynamoDB adapter), Jira reader and writer, fenced write boundary | Implemented and independently verified in central CI |
 | Per-push GitHub App credential, signed by a key in GCP Cloud KMS, revoked after each push | Implemented and independently verified; deployment wiring merged and switched off |
 | Lease table, KMS signer and workload identity modules (Genesis) | Implemented, plan-only. Nothing applied |
-| Deployed orchestrator | **Not operational.** The packaged Lambda has no bootstrap yet and fails closed. Live runtime scenarios are scheduled for the Dec 21–23 window, each apply step with my go-ahead |
+| Deployed orchestrator | **Not operational.** The packaged Lambda lacks a bootstrap and fails closed. |
+
+Live runtime scenarios are scheduled for December 21–23, 2026. I approve each apply step.
 
 ## 🧪 The Inner Loop: Engineering Excellence
 
@@ -150,17 +152,21 @@ The Builder writes a change; CI evaluates it; I approve the merge. A failing CI 
 
 Each repository is a bench with one job. The playbook is public; the benches are private.
 
-| Bench | Plane | Job | Status |
-| :--- | :--- | :--- | :--- |
-| Central CI | Execution | One reusable gate for participating repositories: Python, TypeScript, Go and Terraform stacks | Running |
-| Policy Engine | Execution | Decides PASS, BLOCK, or QUARANTINE from normalized quality metrics, with no network and no model | Running in the central gate: CRAP from complexity and coverage, measured on the change and its merge base |
-| Orchestrator | Agentic | The LangGraph factory cycle: leases one approved ticket at a time, hands it to a Builder, reads the signed CI result; the only writer to the board | Implemented and independently verified on `main`; not yet deployed (see above) |
-| Builder | Agentic | A Strands agent on open-weight gpt-oss-20b, on spot capacity that scales to zero; gpt-oss-120b on Bedrock for harder tickets | Canonical intake and deterministic local staging merged and verified. Today the Builder role is taken by Claude Code, Codex and Copilot sessions through the same handoff; the open-weight Builder is designed |
-| Event bus | Agentic | SNS and SQS with claim checks, an outbox, and dead-letter queues | Designed; part of the MVP |
-| rig | Agentic | Measures: architecture checks, features, the symbol index | Built |
-| Notepad | Agentic | Working memory: a sealed, hash-chained record of every task | Library on local backends |
-| Compliance authority | Execution | Verifies evidence and issues single-use release tokens | Runs as a CLI; service in progress |
-| Genesis | Both | Governance guardrails, every IaC module and IAM role the platform uses, and service vending, per cloud | Proof of concept; MVP scoped to GCP and AWS. Modules for the lease table, the KMS App signer and workload identity are merged, plan-only |
+| Bench | Job and status |
+| --- | --- |
+| Central CI | One reusable gate for participating repositories: Python, TypeScript, Go and Terraform stacks. Running. |
+| Policy Engine | Decides PASS, BLOCK, or QUARANTINE from normalized quality metrics, with no network and no model. Running in the central gate: CRAP from complexity and coverage, measured on the change and its merge base. |
+| Orchestrator | The LangGraph factory cycle: leases one approved ticket at a time, hands it to a Builder, reads the signed CI result; the only writer to the board. Implemented and independently verified on `main`; not yet deployed (see above). |
+| Builder | Claude Code, Codex and Copilot use the same handoff. Canonical intake and deterministic local staging are merged and verified. |
+| Event bus | SNS and SQS with claim checks, an outbox, and dead-letter queues. Designed; part of the MVP. |
+| rig | Measures: architecture checks, features, the symbol index. Built. |
+| Notepad | Working memory: a sealed, hash-chained record of every task. Library on local backends. |
+| Compliance authority | Verifies evidence and issues single-use release tokens. Runs as a CLI; service in progress. |
+| Genesis | Governance guardrails, every IaC module and IAM role the platform uses, and service vending, per cloud. Proof of concept; MVP scoped to GCP and AWS. Modules for the lease table, the KMS App signer and workload identity are merged, plan-only. |
+
+**Execution plane** — Central CI, Policy Engine and Compliance authority. **Agentic plane** — Orchestrator, Builder, Event bus, rig and Notepad. Genesis serves both.
+
+**Builder design.** The planned Strands agent uses `gpt-oss-20b` on spot capacity that scales to zero and `gpt-oss-120b` on Bedrock for harder tickets.
 
 The Reviewer agent and the separate fixer agents are retired: deterministic CI and per-ticket acceptance tests evaluate every change, and the Builder fixes its own.
 
@@ -202,27 +208,15 @@ flowchart LR
 - **Policy is a gate, not an afterthought.** Projects that prohibit AI-assisted contributions leave acquisition (DuckDB and OpenTofu did). Every submission uses the project's own AI disclosure. Agents never sign CLAs or post upstream; outreach and submission are mine.
 - **Discovery is not clearance.** Acquisition grants no right to contribute. A candidate is built only after the project's policy is resolved and, where the project asks for it, a maintainer agrees.
 
-### Public engineering evidence
+### How a maintainer conversation changed the work
 
-Five upstream submissions, to five external organizations now visible on my GitHub contribution profile. Status checked live on December 16, 2026 (US Central):
-
-| Project | Submission | Status |
-| --- | --- | --- |
-| Celery | [Docs: clarify the worker prefetch limit and AMQP prefetch count](https://github.com/celery/celery/pull/11258) | Open, awaiting review |
-| Terraform documentation (HashiCorp) | [docs: clarify root module validation behavior](https://github.com/hashicorp/web-unified-docs/pull/4138) | Open, awaiting review |
-| LangChain | [test: skip MCP imports on unsupported Pydantic versions](https://github.com/langchain-ai/langchain/pull/42503) | Closed, not merged: closed by repository automation because I was not assigned to the issue. A maintainer then left two technical review notes |
-| Keycloak | [Fix parameterized client scope handling during downscoping](https://github.com/keycloak/keycloak/pull/56351) | Open, awaiting review |
-| Apache Airflow | [Fix premature SQS batch deletion in sensors and triggers](https://github.com/apache/airflow/pull/79222) | Open, code-owner review requested |
-
-**None of these is an accepted contribution yet.** They are evidence of engineering submitted for outside judgment, which is what the outer loop measures.
-
-**How a relationship creates work: the Airflow example.** On December 15 I offered a fix on an [Airflow issue](https://github.com/apache/airflow/issues/79005). The maintainer replied that it was already fixed on `main`, and pointed me to an unclaimed item on a [tracking issue](https://github.com/apache/airflow/issues/78935), offering to review it if I picked it up. The next day the Lab had reproduced the bug (SQS batches deleted before every batch was received, so a later failure lost the earlier messages), written failing tests, fixed the sensor and the trigger together, and I submitted [the pull request](https://github.com/apache/airflow/pull/79222). The original offer was not useful to the project; the conversation was. That is the outer loop working as designed: stakeholder relationships generate engineering work that no scanner would have found.
+On December 15, I offered to fix an [Airflow issue](https://github.com/apache/airflow/issues/79005). A maintainer explained that the fix was already on `main` and pointed me to an unclaimed item on a [tracking issue](https://github.com/apache/airflow/issues/78935). They offered to review it if I picked it up. That conversation gave the Lab a better starting point than the original issue alone.
 
 ## 📚 The Feedback Loop: CAPA and Institutional Learning
 
 Both loops produce feedback. Inner-loop feedback is a red gate. Outer-loop feedback is a maintainer's review. The factory treats both the same way: as evidence to learn from, recorded where the next agent will read it.
 
-The LangChain submission is the first concrete case. It was closed by automation over a process rule (contributors must be assigned to the issue first), and a maintainer still reviewed it: read the version with `importlib.metadata` rather than parsing it, and skip the MCP unit and integration tests too. Two lessons, one about engineering and one about the project's process, both of the kind the feedback loop exists to capture so that the next submission does not repeat them.
+[LangChain’s automated closure](https://github.com/langchain-ai/langchain/pull/42503) exposed a missed requirement. Contributors must be assigned to the issue before submitting a change. A maintainer also suggested reading the version with `importlib.metadata` and extending the skip to MCP unit and integration tests. The first lesson belongs in qualification. The second belongs in test design.
 
 1. **Capture.** A failed control or a piece of external feedback becomes a CAPA finding, tracked as an issue and linked to the ticket that owns the work.
 2. **Learn.** Before diagnosing any work, the agent reads the findings that apply to it and commits what it learned (a Kappa record); CI refuses a record that leaves one out.
@@ -237,7 +231,7 @@ The outer loop is also an experiment. These are kept strictly apart:
 **Measured (December 14–16, 2026, US Central):**
 
 - 5 upstream submissions in the first 3 days of the outer loop, to 5 different organizations.
-- 0 merged, 4 open, 1 closed unmerged by automation. Too early, and too small a sample, to state an acceptance rate.
+- The sample was too small and the observation window too short to estimate an acceptance rate.
 - 5 of the 55 portfolio projects (9%) have received a submission.
 - 1 of the 5 came from a maintainer's direct invitation (Airflow); the other 4 came from discovery and qualification.
 
@@ -335,7 +329,7 @@ The evidence determines how far a capability has progressed. An approved specifi
 
 **Prove the orchestration live.** The Dec 21–23 deployment window applies the lease table, the KMS App signer and the workload identity, each step with my go-ahead, and runs the fencing scenarios: a competing session, lease expiry, early revocation, reassignment, and a stale writer denied. Then G1 runs one ticket end to end.
 
-**Keep the outer loop honest.** Follow the five open threads upstream through review, take each maintainer's feedback into the CAPA journal, and grow submissions only as fast as review capacity allows.
+**Keep the outer loop honest.** Record maintainer feedback in the CAPA journal and pace submissions to match review capacity.
 
 ## ⏭️ Next
 
