@@ -276,6 +276,9 @@ Not a bigger factory: a smaller one that is complete and independently verifiabl
 
 **Current milestone: G1, the MVP dry run.** One real ticket built by a Builder, passing CI including its acceptance tests and the Policy Engine, approved by me and merged, within a $2.00 metered budget, under a written 13-step definition of done. G1 has not run yet. Its code path is in place; what remains is live evidence, starting with the Dec 21–23 deployment window.
 
+<details>
+<summary><b>Priorities and exit criteria (P0 to P2)</b></summary>
+
 **P0: Prove the trust boundaries**
 
 - Rulesets and required checks on every factory repository, with no bypass. A refused direct push is still to be shown, and required approving reviews still need to be confirmed repository by repository.
@@ -303,6 +306,8 @@ Not a bigger factory: a smaller one that is complete and independently verifiabl
 
 - Larger work only after repeated evidence of reliable behavior, with escalation paths, recovery procedures, and explicit limits on high-risk operations.
 - **Exit:** a defined workload handled with measured reliability, bounded authority, and safe recovery.
+
+</details>
 
 Progress is graded from evidence against the playbook, counting only what is enforced and running on `main`, toward a bar of 90. A new formal re-grade is due after G1.
 
